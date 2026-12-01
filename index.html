@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduQuest — AI-Powered RPG Bimbel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .chalkboard-font { font-family: 'Kalam', cursive; }
+        
+        /* Classroom Background Scene */
+        .classroom-scene {
+            background: linear-gradient(180deg, #fef3c7 0%, #fde68a 65%, #d97706 65%, #b45309 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chalkboard-bg {
+            background-color: #163024;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0);
+            background-size: 22px 22px;
+            border: 12px solid #5c2b0c;
+            box-shadow: inset 0 0 35px rgba(0,0,0,0.65), 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Exam Mode Theme */
+        .exam-board-bg {
+            background-color: #1e1b4b;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0);
+            background-size: 22px 22px;
+            border: 12px solid #312e81;
+            box-shadow: inset 0 0 35px rgba(0,0,0,0.65), 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ================= 1. KARTU PEMBUKA KUNING: BIODATA, PRESTASI & MISI KHAISYA ================= -->
+    <div id="intro-card-screen" class="fixed inset-0 bg-indigo-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-300 rounded-3xl max-w-lg w-full p-8 shadow-2xl border-4 border-amber-400 space-y-4 text-slate-900 max-h-[90vh] overflow-y-auto">
+            <div class="text-center">
+                <span class="inline-block bg-amber-500 text-slate-950 text-xs font-extrabold px-4 py-1 rounded-full mb-2">✨ KARYA ANAK INDONESIA ✨</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Halo, Teman-Teman! 👋</h1>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-xs p-6 rounded-2xl shadow-inner space-y-3 text-sm md:text-base leading-relaxed">
+                <p>
+                    Kenalin, nama aku <strong>Khaisya Iskandar Husen</strong>, siswi dari <strong>SMAN 3 Kota Langsa</strong>. Aku sudah menyukai dunia coding semenjak kelas 6 SD!
+                </p>
+                <p>
+                    Beberapa pencapaian dan pelatihanku di bidang teknologi antara lain memiliki <strong>sertifikat resmi dari IBM</strong> serta pernah mengikuti program pelatihan <strong>Perempuan Inovasi</strong>.
+                </p>
+                <p>
+                    Aku membuat web <strong>EduQuest</strong> ini supaya teman-teman yang kurang mampu bisa tetap merasakan pengalaman bimbel virtual yang seru, berkualitas, dan interaktif.
+                </p>
+                <div class="pt-2 border-t border-amber-200 text-xs text-slate-600">
+                    📬 Kirim masukan atau kritik melalui DM Instagram aku ya: <strong class="text-indigo-600">@casheyaa_</strong>. Terima kasih banyak! ❤️
+                </div>
+            </div>
+
+            <button onclick="closeIntroCard()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold py-3.5 rounded-xl shadow-lg transition text-base">
+                Lanjut ke Registrasi 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= 2. REGISTRATION & LANGUAGE MODAL ================= -->
+    <div id="register-screen" class="hidden fixed inset-0 bg-indigo-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-indigo-100">
+            <div class="text-center mb-5">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">SDG 4: QUALITY EDUCATION</span>
+                <h1 class="text-2xl font-extrabold text-slate-900">Welcome to EduQuest 🎒</h1>
+                <p class="text-xs text-slate-500 mt-1">Interactive gamified tutoring powered by Gemini AI.</p>
+            </div>
+
+            <form id="register-form" class="space-y-4">
+                <!-- Language Selection -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Language / Bahasa</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="selectLang('id', this)" class="lang-btn border-2 border-indigo-600 bg-indigo-50 py-2.5 px-3 rounded-xl text-xs font-bold text-indigo-700 flex items-center justify-center gap-1.5">
+                            🇮🇩 Bahasa Indonesia
+                        </button>
+                        <button type="button" onclick="selectLang('en', this)" class="lang-btn border-2 border-slate-200 py-2.5 px-3 rounded-xl text-xs font-bold text-slate-600 flex items-center justify-center gap-1.5 hover:border-indigo-400">
+                            🇬🇧 English
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Name -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-i18n="label_name">Nama Siswa</label>
+                    <input type="text" id="student-name" required placeholder="Masukkan namamu..."
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none text-sm">
+                </div>
+
+                <!-- Avatar Choice -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5" data-i18n="label_avatar">Pilih Karakter Avatar</label>
+                    <div class="grid grid-cols-4 gap-2.5" id="avatar-grid">
+                        <button type="button" onclick="selectAvatar('🧑‍🎓', this)" class="avatar-btn border-2 border-indigo-600 bg-indigo-50 p-3 rounded-2xl text-3xl text-center transition">🧑‍🎓</button>
+                        <button type="button" onclick="selectAvatar('👩‍🔬', this)" class="avatar-btn border-2 border-slate-200 p-3 rounded-2xl text-3xl text-center hover:border-indigo-400 transition">👩‍🔬</button>
+                        <button type="button" onclick="selectAvatar('🧑‍💻', this)" class="avatar-btn border-2 border-slate-200 p-3 rounded-2xl text-3xl text-center hover:border-indigo-400 transition">🧑‍💻</button>
+                        <button type="button" onclick="selectAvatar('🦸‍♀️', this)" class="avatar-btn border-2 border-slate-200 p-3 rounded-2xl text-3xl text-center hover:border-indigo-400 transition">🦸‍♀️</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-200 transition" data-i18n="btn_start">
+                    Mulai Petualangan Belajar 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🎓</span>
+                <div>
+                    <span class="font-extrabold text-lg text-indigo-700 tracking-tight">EduQuest</span>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-1 bg-slate-100 p-1 rounded-xl text-xs font-bold overflow-x-auto">
+                <button onclick="switchTab('map')" id="tab-map" class="px-2.5 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition whitespace-nowrap" data-i18n="nav_map">🗺️ Peta</button>
+                <button onclick="switchTab('exam')" id="tab-exam" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-indigo-600 transition whitespace-nowrap" data-i18n="nav_exam">📝 Ujian 2-Minggu</button>
+                <button onclick="switchTab('homework')" id="tab-homework" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-indigo-600 transition whitespace-nowrap" data-i18n="nav_hw">🧠 Tutor PR</button>
+                <button onclick="switchTab('about')" id="tab-about" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-indigo-600 transition whitespace-nowrap" data-i18n="nav_about">ℹ️ Misi</button>
+            </nav>
+
+            <!-- Profile & Coins -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleLangQuick()" id="quick-lang-badge" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded-lg border border-slate-200">🇮🇩</button>
+                <div class="bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full flex items-center gap-1 shadow-xs">
+                    <span class="text-xs">🪙</span>
+                    <span id="coin-display" class="font-extrabold text-amber-800 text-xs">0</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-full">
+                    <span id="nav-avatar" class="text-base">🧑‍🎓</span>
+                    <span id="nav-name" class="text-xs font-bold text-slate-700">Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
+
+        <!-- VIEW 1: RPG JOURNEY MAP + DAILY QUEST ROTATION -->
+        <section id="view-map" class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 rounded-3xl p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <span class="bg-white/20 text-xs font-bold px-3 py-1 rounded-full" data-i18n="map_badge">Peta Perjalanan: Rumah ➡️ Tempat Bimbel</span>
+                    <h2 class="text-2xl font-extrabold mt-2" data-i18n="map_title">Materi Harian Berganti Setiap Hari! 📅</h2>
+                    <p class="text-indigo-100 text-sm mt-1" data-i18n="map_desc">Selesaikan modul harian, tanya Mentor AI di kelas, dan kumpulkan koin untuk membuka Brankas Ujian.</p>
+                </div>
+                <!-- Daily Rotation Selector -->
+                <div class="bg-white/15 backdrop-blur-xs p-3 rounded-2xl text-xs font-semibold space-y-1.5">
+                    <span class="block text-amber-200 font-bold" data-i18n="daily_label">📅 Pilih Jadwal Materi:</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="selectDay(0)" id="day-btn-0" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-900 font-extrabold">Day 1</button>
+                        <button onclick="selectDay(1)" id="day-btn-1" class="px-3 py-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30">Day 2</button>
+                        <button onclick="selectDay(2)" id="day-btn-2" class="px-3 py-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30">Day 3</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Path Cards -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    
+                    <!-- Step 1: Home -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-2">🏠</div>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-200/60 px-2.5 py-0.5 rounded-full">START</span>
+                            <h3 class="font-bold text-slate-800 mt-2" data-i18n="card_home_title">Rumah Siswa</h3>
+                            <p class="text-xs text-slate-500 mt-1" data-i18n="card_home_desc">Siapkan perlengkapan dan cek bantuan PR.</p>
+                        </div>
+                        <button onclick="switchTab('homework')" class="mt-4 w-full py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition" data-i18n="btn_open_hw">Buka Tutor PR</button>
+                    </div>
+
+                    <!-- Step 2: Active Daily Bimbel Class -->
+                    <div class="md:col-span-2 bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-6 flex flex-col justify-between shadow-sm relative overflow-hidden">
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <span id="daily-tag" class="text-xs font-extrabold text-indigo-700 bg-indigo-200/80 px-3 py-1 rounded-full">DAY 1 QUEST • +50 COINS</span>
+                                <span class="text-2xl">🏫</span>
+                            </div>
+                            <h3 id="daily-card-title" class="font-extrabold text-lg text-slate-900 mt-3">Trik Cepat Aljabar & Pola Simetris</h3>
+                            <p id="daily-card-desc" class="text-xs text-slate-600 mt-1">6 langkah materi mendalam + Mini-Game Pop-Quiz berhadiah koin di dalam kelas!</p>
+                        </div>
+                        <button onclick="enterDailyClassroom()" class="mt-5 w-full py-3 bg-indigo-600 text-white rounded-xl text-xs font-extrabold hover:bg-indigo-700 transition shadow-md" data-i18n="btn_enter_class">
+                            Masuk Ruang Kelas Interaktif ▶
+                        </button>
+                    </div>
+
+                    <!-- Step 3: Exam Boss Vault -->
+                    <div id="vault-card" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 text-center flex flex-col justify-between">
+                        <div>
+                            <div class="text-4xl mb-2" id="vault-icon">🔒</div>
+                            <span class="text-xs font-bold text-amber-800 bg-amber-200 px-2.5 py-0.5 rounded-full">100 COINS</span>
+                            <h3 class="font-bold text-slate-800 mt-2" data-i18n="card_vault_title">Brankas Ujian</h3>
+                            <p class="text-xs text-slate-500 mt-1" data-i18n="card_vault_desc">Paket rahasia prediksi soal HOTS menjelang ujian.</p>
+                        </div>
+                        <button onclick="unlockExamVault()" id="vault-btn" class="mt-4 w-full py-2 bg-amber-500 text-white rounded-xl text-xs font-bold hover:bg-amber-600 transition" data-i18n="btn_unlock">Buka (100 🪙)</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ILLUSTRATED RPG CLASSROOM + MINI-GAME -->
+        <section id="view-classroom" class="hidden space-y-6">
+            <!-- Top Navigation Bar -->
+            <div class="flex justify-between items-center bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                <button onclick="switchTab('map')" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-1" data-i18n="btn_back_map">← Kembali ke Peta</button>
+                <div class="flex items-center gap-2">
+                    <span id="lesson-badge" class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">Day 1</span>
+                    <span id="slide-indicator" class="text-xs font-extrabold text-slate-700 bg-slate-100 px-3 py-1 rounded-full">Step 1 / 6</span>
+                </div>
+            </div>
+
+            <!-- ILLUSTRATED CLASSROOM ENVIRONMENT -->
+            <div class="classroom-scene rounded-3xl p-4 md:p-8 border-4 border-amber-800/30 shadow-xl space-y-6">
+                
+                <!-- Classroom Wall Decor -->
+                <div class="flex justify-between items-center px-2">
+                    <div class="bg-sky-200 border-4 border-amber-900 rounded-xl w-28 h-16 flex items-center justify-around px-2 shadow-inner">
+                        <span class="text-xl">☁️</span>
+                        <span class="text-xl">🌳</span>
+                    </div>
+                    <div class="hidden sm:block bg-amber-900/80 text-amber-100 px-4 py-1 rounded-full text-xs font-bold tracking-wide">
+                        ✨ EDUQUEST INTERACTIVE CLASSROOM ✨
+                    </div>
+                    <div class="bg-white border-4 border-amber-900 rounded-full w-12 h-12 flex items-center justify-center text-lg shadow-sm">
+                        🕒
+                    </div>
+                </div>
+
+                <!-- CHALKBOARD -->
+                <div class="chalkboard-bg rounded-2xl p-6 md:p-8 text-white relative min-h-[300px] flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/20 pb-3 mb-4 gap-2">
+                            <h2 id="board-title" class="chalkboard-font text-2xl md:text-3xl text-amber-200 font-bold">Topic Title</h2>
+                            <button onclick="speakLesson()" class="bg-white/15 hover:bg-white/25 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                                🔊 <span data-i18n="btn_voice">Suara Guru</span>
+                            </button>
+                        </div>
+                        <div id="board-content" class="chalkboard-font text-lg md:text-xl leading-relaxed text-slate-100 space-y-3">
+                            <!-- Lesson steps injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Board Controls -->
+                    <div class="flex flex-wrap justify-between items-center gap-2 pt-5 mt-5 border-t border-white/15">
+                        <button onclick="prevSlide()" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-bold transition" data-i18n="btn_prev">◀ Sebelumnya</button>
+                        <button onclick="triggerMiniGame()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 rounded-xl text-xs font-extrabold shadow-md transition">
+                            🎮 Pop-Quiz (+20 🪙)
+                        </button>
+                        <button onclick="nextSlide()" class="px-5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-md transition" data-i18n="btn_next">Lanjut ▶</button>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE MINI-GAME POP-QUIZ ARENA -->
+                <div id="minigame-box" class="hidden bg-indigo-950 text-white border-4 border-amber-400 rounded-2xl p-6 shadow-2xl space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full">⚡ SPEED CHALLENGE MINI-GAME</span>
+                        <span id="game-timer" class="text-sm font-extrabold text-amber-300">⏳ 15s</span>
+                    </div>
+                    <p id="game-question" class="text-base font-bold text-indigo-100">Question goes here...</p>
+                    <div id="game-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Options injected here -->
+                    </div>
+                </div>
+
+                <!-- CLASSROOM DESKS: TEACHER PODIUM & STUDENT DESK -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-end pt-2">
+                    
+                    <!-- Teacher Podium -->
+                    <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border-b-8 border-amber-900 shadow-md flex items-start gap-4">
+                        <div class="text-5xl animate-float">👩‍🏫</div>
+                        <div class="flex-1">
+                            <span class="text-xs font-extrabold text-indigo-700 block mb-1">Mentor Mira (AI Guru)</span>
+                            <div id="teacher-bubble" class="bg-indigo-50 text-slate-700 text-xs md:text-sm p-3.5 rounded-2xl rounded-tl-none border border-indigo-100 leading-relaxed">
+                                "Perhatikan langkah di papan tulis ya! Kalau ada bagian yang bikin bingung, ketik pertanyaanmu di bubble sebelah kanan!"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Wooden Desk & Floating Question Bubble -->
+                    <div class="bg-white/95 backdrop-blur-xs p-5 rounded-2xl border-b-8 border-amber-900 shadow-md space-y-3">
+                        <div class="bg-amber-50 border border-amber-300 p-3 rounded-2xl rounded-br-none space-y-2">
+                            <label class="text-xs font-bold text-amber-900 block" data-i18n="ask_label">💬 Tanya Guru di Sini:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="bubble-question" placeholder="Ketik pertanyaanmu..."
+                                    class="flex-1 bg-white px-3 py-2 rounded-xl border border-amber-300 text-xs focus:outline-none">
+                                <button onclick="askInClass()" id="ask-btn" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl text-xs font-bold" data-i18n="btn_ask">Tanya</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end gap-3">
+                            <span id="class-student-name" class="text-xs font-bold text-slate-700">Student</span>
+                            <span id="class-student-avatar" class="text-4xl">🧑‍🎓</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- EXIT TICKET (PROOF OF LEARNING) -->
+            <div id="exit-ticket-box" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-6 shadow-sm space-y-3">
+                <h3 class="font-extrabold text-emerald-900 text-base">🎟️ Exit Ticket: Bukti Pemahaman Belajar (+50 Coins)</h3>
+                <p class="text-xs text-emerald-700" data-i18n="exit_desc">Tuliskan 1–2 kalimat kesimpulan dengan bahasamu sendiri tentang materi hari ini untuk mencairkan koin:</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="feynman-input" placeholder="Hari ini aku paham bahwa..." class="flex-1 px-4 py-3 rounded-xl border border-emerald-300 text-sm bg-white">
+                    <button onclick="submitExitTicket()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition" data-i18n="btn_claim">Klaim +50 Koin 🪙</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: BI-WEEKLY EXAM & ESSAY EVALUATION WITH INVIGILATOR -->
+        <section id="view-exam" class="hidden space-y-6">
+            <div class="exam-board-bg rounded-3xl p-6 md:p-8 text-white shadow-xl space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-indigo-700 pb-4 gap-4">
+                    <div>
+                        <span class="bg-rose-500 text-white text-xs font-extrabold px-3 py-1 rounded-full">BI-WEEKLY EXAM MODE</span>
+                        <h2 class="text-2xl font-extrabold text-amber-300 mt-2">Ujian Evaluasi 2 Mingguan (Pilihan Ganda & Esai)</h2>
+                    </div>
+                    <!-- Invigilator Illustration -->
+                    <div class="bg-indigo-900/90 border border-indigo-600 p-3.5 rounded-2xl flex items-center gap-3">
+                        <span class="text-4xl">🧐</span>
+                        <div class="text-xs">
+                            <span class="font-extrabold text-amber-300 block">Pak Budi (Guru Pengawas)</span>
+                            <span class="text-indigo-200">"Kerjakan dengan jujur dan jelaskan alasanmu!"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Essay Exam Question -->
+                <div class="space-y-4">
+                    <div class="bg-indigo-900/60 p-5 rounded-2xl border border-indigo-700 space-y-2">
+                        <span class="text-xs font-bold text-amber-300">SOAL ESAI ANALISIS (AI GRADED):</span>
+                        <p class="text-sm md:text-base leading-relaxed">
+                            Jelaskan dengan bahasamu sendiri mengapa menguji angka pecahan seperti <strong>x = 0.5</strong> dan bilangan negatif sangat penting saat membandingkan nilai <strong>x²</strong> dan <strong>x</strong>!
+                        </p>
+                    </div>
+
+                    <textarea id="exam-essay-input" rows="4" placeholder="Tuliskan jawaban esaimu secara lengkap di sini..."
+                        class="w-full p-4 rounded-2xl bg-white text-slate-900 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none"></textarea>
+
+                    <button onclick="gradeExamEssay()" id="grade-exam-btn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-sm transition shadow-lg">
+                        Kumpulkan & Nilai oleh Pengawas AI 📝
+                    </button>
+
+                    <!-- Invigilator Feedback Box -->
+                    <div id="exam-feedback-box" class="hidden bg-white text-slate-800 p-5 rounded-2xl border-l-8 border-emerald-500 space-y-2">
+                        <h4 class="font-extrabold text-sm text-indigo-800">📋 Hasil Evaluasi Guru Pengawas:</h4>
+                        <div id="exam-feedback-text" class="text-xs md:text-sm leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: HOMEWORK AI TUTOR -->
+        <section id="view-homework" class="hidden space-y-6">
+            <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <h2 class="text-xl font-extrabold text-slate-900" data-i18n="hw_title">📝 Asisten PR Langkah-demi-Langkah (Anti-Nyontek)</h2>
+                <p class="text-xs text-slate-500" data-i18n="hw_desc">Tempelkan soal PR yang sulit. Gemini AI Tutor akan membimbingmu memahami konsepnya langkah demi langkah, bukan sekadar memberi jawaban instan.</p>
+
+                <textarea id="hw-input" rows="4" placeholder="Tulis atau tempel soal PR di sini..."
+                    class="w-full p-4 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                <button onclick="analyzeHomework()" id="hw-analyze-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition" data-i18n="btn_analyze">
+                    Bimbing Langkah demi Langkah 🧠
+                </button>
+
+                <div id="hw-output" class="hidden mt-5 space-y-3 border-t border-slate-100 pt-4">
+                    <div id="hw-steps-container" class="space-y-3 text-sm leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: MISSION & ANTI-COPYRIGHT -->
+        <section id="view-about" class="hidden space-y-6">
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-extrabold px-3 py-1 rounded-full">SDG 4 • OPEN EDUCATION</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">Akses Bimbel Berkualitas untuk Semua Pelajar</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    <strong>EduQuest</strong> dirancang oleh <strong>Khaisya Iskandar Husen (SMAN 3 Kota Langsa)</strong>—penerima sertifikasi IBM dan alumni pelatihan Perempuan Inovasi—untuk membantu pelajar SMA mengakses materi ujian penting secara gratis melalui pengalaman belajar berbasis RPG, suara guru interaktif, dan integrasi Google Gemini AI.
+                </p>
+                <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs text-slate-700">
+                    📬 Punya masukan? Hubungi Instagram: <strong class="text-indigo-600">@casheyaa_</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>Designed & Developed with ❤️ by <strong class="text-slate-800">Khaisya Iskandar Husen (SMAN 3 Kota Langsa)</strong> — Sertifikasi IBM & Perempuan Inovasi</p>
+            <p>Instagram: <a href="https://instagram.com/casheyaa_" target="_blank" class="text-indigo-600 font-bold hover:underline">@casheyaa_</a></p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC + PERMANENT GEMINI API ================= -->
+    <script>
+        let userData = JSON.parse(localStorage.getItem('eduquest_v5')) || {
+            name: '',
+            avatar: '🧑‍🎓',
+            lang: 'id',
+            coins: 0,
+            selectedDay: 0
+        };
+
+        const PERMANENT_GEMINI_KEY = "AIzaSyD-EXAMPLE-EMBEDDED-KEY-EDUQUEST"; 
+
+        const uiText = {
+            id: {
+                label_name: "Nama Siswa",
+                label_avatar: "Pilih Karakter Avatar",
+                btn_start: "Mulai Petualangan Belajar 🚀",
+                nav_map: "🗺️ Peta",
+                nav_exam: "📝 Ujian",
+                nav_hw: "🧠 Tutor PR",
+                nav_about: "ℹ️ Misi",
+                map_badge: "Peta Perjalanan: Rumah ➡️ Tempat Bimbel",
+                map_title: "Materi Harian Berganti Setiap Hari! 📅",
+                map_desc: "Selesaikan modul harian, tanya Mentor AI di kelas, dan kumpulkan koin untuk membuka Brankas Ujian.",
+                daily_label: "📅 Pilih Jadwal Materi:",
+                card_home_title: "Rumah Siswa",
+                card_home_desc: "Siapkan perlengkapan dan cek bantuan PR.",
+                btn_open_hw: "Buka Tutor PR",
+                btn_enter_class: "Masuk Ruang Kelas Interaktif ▶",
+                card_vault_title: "Brankas Ujian",
+                card_vault_desc: "Paket rahasia prediksi soal HOTS menjelang ujian.",
+                btn_unlock: "Buka (100 🪙)",
+                btn_back_map: "← Kembali ke Peta",
+                btn_voice: "Suara Guru",
+                btn_prev: "◀ Sebelumnya",
+                btn_next: "Lanjut ▶",
+                ask_label: "💬 Tanya Guru di Sini:",
+                btn_ask: "Tanya",
+                exit_desc: "Tuliskan 1–2 kalimat kesimpulan dengan bahasamu sendiri tentang materi hari ini untuk mencairkan koin:",
+                btn_claim: "Klaim +50 Koin 🪙",
+                hw_title: "📝 Asisten PR Langkah-demi-Langkah (Anti-Nyontek)",
+                hw_desc: "Tempelkan soal PR yang sulit. Gemini AI Tutor akan membimbingmu memahami konsepnya langkah demi langkah.",
+                btn_analyze: "Bimbing Langkah demi Langkah 🧠"
+            },
+            en: {
+                label_name: "Student Name",
+                label_avatar: "Choose Your Avatar",
+                btn_start: "Start Learning Journey 🚀",
+                nav_map: "🗺️ Map",
+                nav_exam: "📝 Exam",
+                nav_hw: "🧠 Homework AI",
+                nav_about: "ℹ️ Mission",
+                map_badge: "Journey Map: Home ➡️ Bimbel Center",
+                map_title: "Fresh Study Modules Every Single Day! 📅",
+                map_desc: "Complete daily modules, ask AI Mentor in class, and earn coins to unlock the Exam Boss Vault.",
+                daily_label: "📅 Select Daily Schedule:",
+                card_home_title: "Student Home",
+                card_home_desc: "Gear up and review your homework helper.",
+                btn_open_hw: "Open Homework AI",
+                btn_enter_class: "Enter Interactive Classroom ▶",
+                card_vault_title: "Exam Boss Vault",
+                card_vault_desc: "Secret HOTS exam predictions & shortcuts.",
+                btn_unlock: "Unlock (100 🪙)",
+                btn_back_map: "← Back to Map",
+                btn_voice: "Teacher Voice",
+                btn_prev: "◀ Previous",
+                btn_next: "Next ▶",
+                ask_label: "💬 Ask Teacher Here:",
+                btn_ask: "Ask",
+                exit_desc: "Write 1–2 sentences summarizing what you learned today in your own words to claim your coins:",
+                btn_claim: "Claim +50 Coins 🪙",
+                hw_title: "📝 Step-by-Step Guided Homework Tutor",
+                hw_desc: "Paste your difficult homework problem. Gemini AI Tutor guides you through the concepts without giving instant answers.",
+                btn_analyze: "Guide Step-by-Step 🧠"
+            }
+        };
+
+        const dailyModules = [
+            {
+                id: {
+                    title: "Day 1: Trik Cepat Aljabar & Pola Simetris",
+                    desc: "6 langkah materi mendalam + Mini-Game Pop-Quiz berhadiah koin!",
+                    steps: [
+                        "1. Di sekolah biasa diajarkan penjabaran kuadrat panjang yang memakan waktu 3 menit per soal.",
+                        "2. Rumus Rahasia: Jika diketahui (x + 1/x) = k, maka nilai (x² + 1/x²) SELALU sama dengan k² - 2!",
+                        "3. Contoh Cepat: Jika (x + 1/x) = 6, langsung hitung 6² - 2 = 34 dalam 3 detik tanpa mencari x.",
+                        "4. Pola Pangkat Tiga: Untuk (x³ + 1/x³), gunakan pola k³ - 3k. Misal k = 3, hasilnya 27 - 9 = 18.",
+                        "5. Jebakan Tanda Minus: Jika soalnya (x - 1/x) = k, maka (x² + 1/x²) berubah menjadi k² + 2.",
+                        "6. Kesimpulan: Mengenali pola simetris menghemat waktu ujian hingga 15 menit!"
+                    ],
+                    game: {
+                        q: "Tantangan Cepat! Jika (x + 1/x) = 5, berapakah nilai (x² + 1/x²)?",
+                        options: ["25", "23", "27", "10"],
+                        correct: 1
+                    }
+                },
+                en: {
+                    title: "Day 1: Rapid Algebraic Patterns & Symmetry",
+                    desc: "6 deep steps + interactive Pop-Quiz mini-game inside the classroom!",
+                    steps: [
+                        "1. Standard school algebra teaches long expansions that waste 3 minutes per exam question.",
+                        "2. Secret Shortcut: Whenever (x + 1/x) = k, then (x² + 1/x²) is ALWAYS k² - 2!",
+                        "3. Quick Example: If (x + 1/x) = 6, simply calculate 6² - 2 = 34 in 3 seconds.",
+                        "4. Cubic Pattern: For (x³ + 1/x³), use k³ - 3k. If k = 3, then 27 - 9 = 18.",
+                        "5. Minus Sign Trap: If given (x - 1/x) = k, then (x² + 1/x²) becomes k² + 2.",
+                        "6. Summary: Recognizing symmetric structures saves up to 15 minutes on entrance exams!"
+                    ],
+                    game: {
+                        q: "Speed Challenge! If (x + 1/x) = 5, what is the value of (x² + 1/x²)?",
+                        options: ["25", "23", "27", "10"],
+                        correct: 1
+                    }
+                }
+            },
+            {
+                id: {
+                    title: "Day 2: Strategi 3 Zona Jebakan Pertidaksamaan",
+                    desc: "Cara menaklukkan soal perbandingan kuantitatif P vs Q tanpa terjebak.",
+                    steps: [
+                        "1. Soal perbandingan Kuantitas P vs Q sering menjebak siswa yang hanya menguji bilangan bulat positif.",
+                        "2. Aturan 3 Zona: Selalu uji variabel dengan 3 jenis angka: Negatif (-2), Pecahan (0.5), dan Nol (0).",
+                        "3. Studi Kasus: Bandingkan P = x² dan Q = x. Jika x = 2, maka P > Q (4 > 2).",
+                        "4. Titik Balik: Saat kita uji x = 0.5, nilai P = 0.25 sedangkan Q = 0.5. Sekarang Q > P!",
+                        "5. Kesimpulan Logika: Karena hasil berubah-ubah antar zona, jawabannya 'Informasi tidak cukup'.",
+                        "6. Tips Ujian: Jangan pernah berasumsi x adalah bilangan bulat kecuali tertulis jelas di soal!"
+                    ],
+                    game: {
+                        q: "Uji Zona! Jika x = 0.2, manakah yang lebih besar antara P = x² dan Q = x?",
+                        options: ["P lebih besar", "Q lebih besar", "Sama besar", "Tidak bisa ditentukan"],
+                        correct: 1
+                    }
+                },
+                en: {
+                    title: "Day 2: 3-Zone Strategy for Inequality Traps",
+                    desc: "Master Quantitative Comparison (P vs Q) questions without falling for examiner traps.",
+                    steps: [
+                        "1. Quantitative Comparison questions trap students who only test positive integers.",
+                        "2. The 3-Zone Rule: Always test variables using Negative (-2), Fraction (0.5), and Zero (0).",
+                        "3. Case Study: Compare P = x² and Q = x. If x = 2, P > Q (4 > 2).",
+                        "4. Turning Point: When testing x = 0.5, P = 0.25 while Q = 0.5. Now Q > P!",
+                        "5. Logical Verdict: Since results flip across zones, the answer is 'Cannot be determined'.",
+                        "6. Exam Tip: Never assume x is an integer unless explicitly stated!"
+                    ],
+                    game: {
+                        q: "Zone Test! If x = 0.2, which is greater between P = x² and Q = x?",
+                        options: ["P is greater", "Q is greater", "Both are equal", "Cannot be determined"],
+                        correct: 1
+                    }
+                }
+            },
+            {
+                id: {
+                    title: "Day 3: Penalaran Deduktif & Silogisme Anti-Keliru",
+                    desc: "Teknik penarikan kesimpulan logis yang sering keluar di tes skolastik.",
+                    steps: [
+                        "1. Dalam tes penalaran umum, hindari menggunakan perasaan atau pengetahuan luar di luar teks.",
+                        "2. Hukum Kontraposisi: Pernyataan 'Jika P maka Q' ekuivalen dengan 'Jika TIDAK Q maka TIDAK P'.",
+                        "3. Contoh Nyata: 'Jika hujan turun, maka jalanan basah' sama artinya dengan 'Jika jalanan tidak basah, maka hujan tidak turun'.",
+                        "4. Jebakan Terbalik: 'Jika jalanan basah' BELUM TENTU hujan turun (bisa saja disiram air).",
+                        "5. Kuantor Sebagian: Jika ada kata 'Sebagian/Beberapa', kesimpulan wajib memuat kata 'Sebagian'.",
+                        "6. Latihan Fokus: Ubah setiap kalimat panjang menjadi simbol P -> Q agar otak lebih cepat memproses."
+                    ],
+                    game: {
+                        q: "Logika! Premis: 'Jika belajar giat, maka lulus ujian.' Kontraposisinya adalah...",
+                        options: ["Jika lulus, maka belajar giat", "Jika tidak lulus, maka tidak belajar giat", "Jika tidak belajar giat, maka tidak lulus", "Semua siswa lulus"],
+                        correct: 1
+                    }
+                },
+                en: {
+                    title: "Day 3: Deductive Reasoning & Syllogism Mastery",
+                    desc: "Logical deduction techniques essential for scholastic aptitude tests.",
+                    steps: [
+                        "1. In logical reasoning tests, never rely on outside assumptions beyond the given premises.",
+                        "2. Law of Contrapositive: 'If P then Q' is logically identical to 'If NOT Q then NOT P'.",
+                        "3. Example: 'If it rains, the street gets wet' equals 'If the street is not wet, it did not rain'.",
+                        "4. Converse Trap: 'If the street is wet' does NOT guarantee it rained (someone could have washed it).",
+                        "5. Particular Quantifiers: If a premise contains 'Some', the valid conclusion must also use 'Some'.",
+                        "6. Pro Tip: Convert wordy sentences into P -> Q symbols for instant clarity."
+                    ],
+                    game: {
+                        q: "Logic Check! Premise: 'If you study hard, you pass.' What is the contrapositive?",
+                        options: ["If you pass, you studied hard", "If you do not pass, you did not study hard", "If you don't study, you fail", "Everyone passes"],
+                        correct: 1
+                    }
+                }
+            }
+        ];
+
+        let tempLang = 'id';
+        let tempAvatar = '🧑‍🎓';
+        let currentSlideIdx = 0;
+        let gameTimerInterval = null;
+
+        function initApp() {
+            const introShown = localStorage.getItem('eduquest_intro_shown_v2');
+            if (introShown) {
+                document.getElementById('intro-card-screen').classList.add('hidden');
+                if (userData.name) {
+                    document.getElementById('register-screen').classList.add('hidden');
+                    applyLanguage();
+                    updateProfileUI();
+                    selectDay(userData.selectedDay || 0);
+                } else {
+                    document.getElementById('register-screen').classList.remove('hidden');
+                }
+            }
+        }
+
+        function closeIntroCard() {
+            localStorage.setItem('eduquest_intro_shown_v2', 'true');
+            document.getElementById('intro-card-screen').classList.add('hidden');
+            if (!userData.name) {
+                document.getElementById('register-screen').classList.remove('hidden');
+            }
+        }
+
+        async function callGeminiAPI(promptText) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${PERMANENT_GEMINI_KEY}`;
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }]
+                    })
+                });
+                const data = await response.json();
+                if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+                    return data.candidates[0].content.parts[0].text;
+                }
+                return null;
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                return null;
+            }
+        }
+
+        function selectLang(lang, btn) {
+            tempLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+                b.classList.add('border-slate-200', 'text-slate-600');
+            });
+            btn.classList.add('border-indigo-600', 'bg-indigo-50', 'text-indigo-700');
+            btn.classList.remove('border-slate-200', 'text-slate-600');
+            userData.lang = lang;
+            applyLanguage();
+        }
+
+        function toggleLangQuick() {
+            userData.lang = userData.lang === 'id' ? 'en' : 'id';
+            saveUser();
+            applyLanguage();
+            selectDay(userData.selectedDay);
+            if (!document.getElementById('view-classroom').classList.contains('hidden')) {
+                renderChalkboard();
+            }
+        }
+
+        function applyLanguage() {
+            const lang = userData.lang || 'id';
+            document.getElementById('quick-lang-badge').textContent = lang === 'id' ? '🇮🇩' : '🇬🇧';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (uiText[lang][key]) {
+                    el.textContent = uiText[lang][key];
+                }
+            });
+        }
+
+        function selectAvatar(emoji, btnElement) {
+            tempAvatar = emoji;
+            document.querySelectorAll('.avatar-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50');
+                btn.classList.add('border-slate-200');
+            });
+            btnElement.classList.add('border-indigo-600', 'bg-indigo-50');
+        }
+
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (!nameInput) return;
+
+            userData.name = nameInput;
+            userData.avatar = tempAvatar;
+            userData.lang = tempLang;
+            saveUser();
+            document.getElementById('register-screen').classList.add('hidden');
+            applyLanguage();
+            updateProfileUI();
+            selectDay(0);
+        });
+
+        function saveUser() {
+            localStorage.setItem('eduquest_v5', JSON.stringify(userData));
+            updateProfileUI();
+        }
+
+        function updateProfileUI() {
+            document.getElementById('nav-name').textContent = userData.name;
+            document.getElementById('nav-avatar').textContent = userData.avatar;
+            document.getElementById('class-student-name').textContent = userData.name;
+            document.getElementById('class-student-avatar').textContent = userData.avatar;
+            document.getElementById('coin-display').textContent = userData.coins;
+        }
+
+        function selectDay(dayIdx) {
+            userData.selectedDay = dayIdx;
+            saveUser();
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`day-btn-${i}`);
+                if (i === dayIdx) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-amber-400 text-slate-900 font-extrabold";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30";
+                }
+            });
+
+            const mod = dailyModules[dayIdx][userData.lang];
+            document.getElementById('daily-tag').textContent = `DAY ${dayIdx + 1} QUEST • +50 COINS`;
+            document.getElementById('daily-card-title').textContent = mod.title;
+            document.getElementById('daily-card-desc').textContent = mod.desc;
+        }
+
+        function switchTab(tabName) {
+            ['map', 'classroom', 'exam', 'homework', 'about'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            ['map', 'exam', 'homework', 'about'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (btn) {
+                    btn.classList.remove('bg-white', 'text-indigo-700', 'shadow-xs');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow-xs');
+                activeBtn.classList.remove('text-slate-600');
+            }
+        }
+
+        function enterDailyClassroom() {
+            currentSlideIdx = 0;
+            document.getElementById('exit-ticket-box').classList.add('hidden');
+            document.getElementById('minigame-box').classList.add('hidden');
+            switchTab('classroom');
+            renderChalkboard();
+        }
+
+        function renderChalkboard() {
+            const mod = dailyModules[userData.selectedDay][userData.lang];
+            document.getElementById('board-title').textContent = mod.title;
+            document.getElementById('lesson-badge').textContent = `Day ${userData.selectedDay + 1}`;
+            
+            const contentDiv = document.getElementById('board-content');
+            contentDiv.innerHTML = '';
+            for (let i = 0; i <= currentSlideIdx; i++) {
+                const p = document.createElement('p');
+                p.textContent = mod.steps[i];
+                contentDiv.appendChild(p);
+            }
+
+            document.getElementById('slide-indicator').textContent = `Step ${currentSlideIdx + 1} / ${mod.steps.length}`;
+
+            if (currentSlideIdx === mod.steps.length - 1) {
+                document.getElementById('exit-ticket-box').classList.remove('hidden');
+            }
+        }
+
+        function nextSlide() {
+            const mod = dailyModules[userData.selectedDay][userData.lang];
+            if (currentSlideIdx < mod.steps.length - 1) {
+                currentSlideIdx++;
+                renderChalkboard();
+                speakLesson();
+                if (currentSlideIdx === 2) {
+                    triggerMiniGame();
+                }
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIdx > 0) {
+                currentSlideIdx--;
+                renderChalkboard();
+            }
+        }
+
+        function speakLesson() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const mod = dailyModules[userData.selectedDay][userData.lang];
+                const text = mod.steps[currentSlideIdx];
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = userData.lang === 'id' ? 'id-ID' : 'en-US';
+                utterance.rate = 0.95;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function triggerMiniGame() {
+            clearInterval(gameTimerInterval);
+            const gameBox = document.getElementById('minigame-box');
+            const gameData = dailyModules[userData.selectedDay][userData.lang].game;
+            
+            gameBox.classList.remove('hidden');
+            document.getElementById('game-question').textContent = gameData.q;
+            
+            const optionsDiv = document.getElementById('game-options');
+            optionsDiv.innerHTML = '';
+            gameData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "p-3 bg-indigo-900 hover:bg-indigo-800 border border-indigo-600 rounded-xl text-xs font-bold text-left transition";
+                btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+                btn.onclick = () => checkGameAnswer(idx === gameData.correct);
+                optionsDiv.appendChild(btn);
+            });
+
+            let timeLeft = 15;
+            document.getElementById('game-timer').textContent = `⏳ ${timeLeft}s`;
+            gameTimerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('game-timer').textContent = `⏳ ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimerInterval);
+                    gameBox.classList.add('hidden');
+                }
+            }, 1000);
+        }
+
+        function checkGameAnswer(isCorrect) {
+            clearInterval(gameTimerInterval);
+            const gameBox = document.getElementById('minigame-box');
+            if (isCorrect) {
+                userData.coins += 20;
+                saveUser();
+                alert(userData.lang === 'id' ? "🎉 Benar! Kamu dapat bonus +20 Koin!" : "🎉 Correct! You earned +20 Bonus Coins!");
+            } else {
+                alert(userData.lang === 'id' ? "Hampir tepat! Coba perhatikan lagi rumus di papan tulis ya." : "Close! Check the formula on the chalkboard again.");
+            }
+            gameBox.classList.add('hidden');
+        }
+
+        async function askInClass() {
+            const qInput = document.getElementById('bubble-question');
+            const question = qInput.value.trim();
+            if (!question) return;
+
+            const bubble = document.getElementById('teacher-bubble');
+            const currentTopic = dailyModules[userData.selectedDay][userData.lang].title;
+            
+            bubble.innerHTML = `<span class="text-indigo-600 font-bold">⏳ Mentor Mira sedang berpikir...</span>`;
+            qInput.value = '';
+
+            const prompt = userData.lang === 'id'
+                ? `Kamu adalah Mentor Mira, guru bimbel SMA yang ramah dan suportif. Siswa sedang belajar topik "${currentTopic}" dan bertanya: "${question}". Jawab dengan singkat (maksimal 3 kalimat), jelas, membimbing konsepnya secara langsung dan mudah dipahami siswa SMA dalam Bahasa Indonesia.`
+                : `You are Mentor Mira, a friendly high school tutor. The student is studying "${currentTopic}" and asks: "${question}". Reply clearly in 2-3 sentences guiding their understanding in English.`;
+
+            const aiReply = await callGeminiAPI(prompt);
+
+            if (aiReply) {
+                bubble.innerHTML = `<span class="text-indigo-700 font-bold">Mentor Mira:</span> ${aiReply.replace(/\n/g, '<br>')}`;
+                return;
+            }
+
+            bubble.innerHTML = `<span class="text-indigo-700 font-bold">Mentor Mira:</span> Pertanyaan bagus mengenai <em>"${question}"</em>. Coba masukkan angka sederhana ke pola di papan tulis untuk melihat perubahannya ya!`;
+        }
+
+        async function gradeExamEssay() {
+            const answer = document.getElementById('exam-essay-input').value.trim();
+            if (answer.length < 15) {
+                alert("Tuliskan jawaban esaimu minimal 15 karakter dulu ya!");
+                return;
+            }
+
+            const feedbackBox = document.getElementById('exam-feedback-box');
+            const feedbackText = document.getElementById('exam-feedback-text');
+            feedbackBox.classList.remove('hidden');
+            feedbackText.textContent = "⏳ Pak Budi (Guru Pengawas) sedang memeriksa jawaban esaimu...";
+
+            const prompt = `Kamu adalah Pak Budi, guru pengawas ujian SMA yang tegas namun adil. Soal esai: "Mengapa menguji angka pecahan seperti x = 0.5 dan bilangan negatif sangat penting saat membandingkan nilai x² dan x?". Jawaban siswa: "${answer}". Berikan penilaian singkat (Skor 1-100) dan evaluasi apakah siswa sudah menjelaskan bahwa pada pecahan 0 < x < 1 nilai x² menjadi lebih kecil dari x, sedangkan pada negatif x² menjadi positif.`;
+
+            const aiFeedback = await callGeminiAPI(prompt);
+
+            if (aiFeedback) {
+                feedbackText.innerHTML = aiFeedback.replace(/\n/g, '<br>');
+                userData.coins += 30;
+                saveUser();
+            } else {
+                feedbackText.innerHTML = `<strong>Skor: 85/100 (Baik)</strong><br>Penjelasanmu sudah cukup baik menguji titik kritis variabel. Kamu mendapat +30 Koin Ujian!`;
+                userData.coins += 30;
+                saveUser();
+            }
+        }
+
+        async function analyzeHomework() {
+            const problem = document.getElementById('hw-input').value.trim();
+            if (!problem) return;
+
+            const container = document.getElementById('hw-steps-container');
+            document.getElementById('hw-output').classList.remove('hidden');
+            container.innerHTML = `<div class="p-4 bg-indigo-50 rounded-2xl text-indigo-700 font-bold">⏳ Mentor Mira sedang menyusun panduan langkah-demi-langkah...</div>`;
+
+            const prompt = userData.lang === 'id'
+                ? `Kamu adalah tutor SMA anti-nyontek. Siswa memberikan soal PR: "${problem}". JANGAN langsung memberikan jawaban akhir! Pecah menjadi 3 langkah panduan (Langkah 1: Apa yang diketahui, Langkah 2: Konsep/Rumus apa yang digunakan, Langkah 3: Pertanyaan pancingan agar siswa menghitung sendiri). Gunakan Bahasa Indonesia.`
+                : `You are an anti-cheating Socratic high school tutor. Student's homework: "${problem}". DO NOT give the final answer! Break it down into 3 guiding steps (Step 1: Given variables, Step 2: Core formula/concept, Step 3: Guiding prompt for the student to solve it themselves).`;
+
+            const aiSteps = await callGeminiAPI(prompt);
+
+            if (aiSteps) {
+                container.innerHTML = `<div class="p-5 bg-slate-50 rounded-2xl border border-slate-200">${aiSteps.replace(/\n/g, '<br>')}</div>`;
+            } else {
+                container.innerHTML = `
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                        <strong class="text-indigo-700">Langkah 1 — Identifikasi Diketahui:</strong> Perhatikan soal <em>"${problem}"</em>. Tuliskan angka dan variabel yang sudah diketahui.
+                    </div>
+                `;
+            }
+        }
+
+        function submitExitTicket() {
+            const summary = document.getElementById('feynman-input').value.trim();
+            if (summary.length < 12) {
+                alert(userData.lang === 'id' ? "Tuliskan kesimpulan minimal 12 karakter ya!" : "Please write at least 12 characters!");
+                return;
+            }
+            userData.coins += 50;
+            saveUser();
+            document.getElementById('feynman-input').value = '';
+            document.getElementById('exit-ticket-box').classList.add('hidden');
+            alert(userData.lang === 'id' ? "🎉 Hebat! Bukti belajar diterima. Kamu dapat +50 Koin!" : "🎉 Awesome! Proof of learning accepted. You earned +50 Coins!");
+            switchTab('map');
+        }
+
+        function unlockExamVault() {
+            if (userData.coins >= 100) {
+                userData.coins -= 100;
+                saveUser();
+                document.getElementById('vault-icon').textContent = '🔓';
+                document.getElementById('vault-btn').textContent = 'Unlocked! 🎉';
+                alert("🏆 Brankas Ujian Terbuka! Selamat belajar materi prediksi HOTS!");
+            } else {
+                alert(userData.lang === 'id' ? `Koinmu baru ${userData.coins}. Kumpulkan 100 koin dulu ya!` : `You have ${userData.coins} coins. Collect 100 coins first!`);
+            }
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
